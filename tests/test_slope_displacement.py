@@ -139,6 +139,12 @@ def test_calc_disp_bea17(yield_coef, period_slide, psa_dts, mag, expected):
     assert_allclose(ret, expected, rtol=0.50)
 
 
+def test_calc_disp_bea17_worked_example():
+    # Illustrative example, Equation (11): ln(D) = 2.43
+    ln_mean, _ = sd.calc_disp_bea17(0.14, 0.33, 0.47, 9.0, stats=True)
+    assert_allclose(ln_mean, 2.43, atol=0.005)
+
+
 # Test values from Table 2 of Bray et al. (2017). Esperanza and Tutuven dams.
 @pytest.mark.parametrize(
     "yield_coef,period_slide,psa_dts,expected",
