@@ -318,6 +318,15 @@ def test_ab06_site_term_is_continuous(v_s30):
     np.testing.assert_allclose(calc(v_s30 - 1e-6), calc(v_s30 + 1e-6), rtol=1e-6)
 
 
+def test_tp05_standard_deviation_is_continuous():
+    # The linear branch meets the constant C16 at M 7.2
+    below, above = (
+        pygmm.TavakoliPezeshk05(pygmm.Scenario(mag=mag, dist_rup=30.0))
+        for mag in (7.1999, 7.2)
+    )
+    np.testing.assert_allclose(below.ln_stds, above.ln_stds, atol=0.01)
+
+
 def test_ab06_standard_deviation_in_natural_log_units():
     # Atkinson and Boore (2006) give a standard deviation of 0.30 in log10 units
     m = pygmm.AtkinsonBoore2006(pygmm.Scenario(mag=6.5, dist_rup=30.0, v_s30=760.0))

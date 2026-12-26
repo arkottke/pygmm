@@ -9,6 +9,13 @@
   the interpolation weight is now clipped instead. At 0.5 Hz the total
   standard deviation was 0.729 instead of 0.811 at M 3 and 0.730 instead of
   0.769 at M 5. The median was not affected.
+- Fixed: the coefficient of ln(ky) in `calc_disp_bea17` is -3.353, not -3.535.
+  The median displacement was 52% too high at a yield coefficient of 0.1.
+- Fixed: `calc_pulse_proportion_hea12` uses the intercept 0.891 in the numerator
+  and the denominator. At 10 km and an epsilon of 1.5 the proportion was 0.66
+  instead of 0.70.
+- Fixed: C15 of `TavakoliPezeshk05` at 0.5 s is -0.1073, not -0.173. The
+  standard deviation at 0.5 s was 0.24 instead of 0.64 at M 6.
 
 ## 0.9.0 (2026-11-05)
 

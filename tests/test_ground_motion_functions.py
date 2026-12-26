@@ -60,6 +60,8 @@ def test_calc_pulse_proportion_hea12():
     assert np.all((0 < prop) & (prop < 1))
     # Proportion decreases with distance
     assert np.all(np.diff(prop) < 0)
+    # Example of the paper: R = 10 km and epsilon = 1.5
+    assert_allclose(calc_pulse_proportion_hea12(10.0, 1.5), 0.70, atol=0.005)
 
 
 def test_calc_period_rea05_directivity_vanishes_beyond_20_km():

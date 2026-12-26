@@ -28,9 +28,5 @@ def calc_pulse_proportion_hea12(
     dist_rup = np.asarray(dist_rup)
     epsilon = np.asarray(epsilon)
 
-    # FIXME: The intercepts of the numerator (0.891) and denominator (0.981)
-    # differ, which is unexpected for a logistic model -- check against the
-    # publication. Carried over unchanged from pyGEEMs.
-    return np.exp(0.891 - 0.188 * dist_rup + 1.230 * epsilon) / (
-        1 + np.exp(0.981 - 0.188 * dist_rup + 1.230 * epsilon)
-    )
+    odds = np.exp(0.891 - 0.188 * dist_rup + 1.230 * epsilon)
+    return odds / (1 + odds)

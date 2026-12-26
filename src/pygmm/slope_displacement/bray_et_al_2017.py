@@ -39,7 +39,7 @@ def calc_disp_bea17(
     ln_psa_dts = np.log(psa_dts)
 
     ln_mean = (
-        -3.535 * ln_yield_coef
+        -3.353 * ln_yield_coef
         - 0.390 * ln_yield_coef**2
         + 0.538 * ln_yield_coef * ln_psa_dts
         + 3.060 * ln_psa_dts
