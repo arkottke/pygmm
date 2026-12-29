@@ -62,7 +62,11 @@ def calc_disp_ra11(
     # Compute median
     if mag is not None:
         ln_disp = calc_disp_rs08(yield_coef, k_max, mag=mag, stats=True)[0]
-        f_1 = np.minimum(3.69 * period_slide - 1.22 * period_slide**2, 2.78)
+        # The quadratic only applies to periods up to 1.5 s. It decreases at
+        # longer periods, where the adjustment is constant.
+        f_1 = np.where(
+            period_slide <= 1.5, 3.69 * period_slide - 1.22 * period_slide**2, 2.78
+        )
         ln_disp += f_1
     else:
         assert pgv is not None

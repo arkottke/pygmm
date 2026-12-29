@@ -56,6 +56,26 @@ def test_calc_disp_ra11(yield_coef, pga, period_slide, period_mean, mag, pgv, ex
     assert_allclose(disp, expected, atol=1)
 
 
+@pytest.mark.parametrize(
+    "period_slide,expected",
+    [
+        (0.5, 3.69 * 0.5 - 1.22 * 0.5**2),
+        (1.5, 3.69 * 1.5 - 1.22 * 1.5**2),
+        # Constant for periods longer than 1.5 s
+        (1.51, 2.78),
+        (2.0, 2.78),
+        (3.0, 2.78),
+    ],
+)
+def test_calc_disp_ra11_flexible_adjustment(period_slide, expected):
+    # A period ratio less than 0.1 gives k_max = PGA, so the only difference
+    # from the rigid model is the adjustment for the flexible sliding mass
+    period_mean = 20 * period_slide
+    flexible = sd.calc_disp_ra11(0.1, 0.35, period_slide, period_mean, mag=7.0)
+    rigid = sd.calc_disp_rs08(0.1, 0.35, mag=7.0)
+    assert_allclose(np.log(flexible / rigid), expected)
+
+
 def test_calc_wla06_ln_a_rms():
     a_rms = np.exp(_calc_wla06_ln_a_rms(0.35))
     assert_allclose(a_rms, 0.1067, atol=0.0001)

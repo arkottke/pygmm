@@ -95,9 +95,9 @@ class GulerceAbrahamson2011(model.Model):
         )
 
     def interp_ln_std(self, periods: ArrayLike) -> np.ndarray:
-        """Interpolate the spectral ratio.
+        """Interpolate the logarithmic standard deviation.
 
-        Interpolation of the spectral ratio done in log-period space.
+        Interpolation of the standard deviation done in log-period space.
 
         Parameters
         ----------
@@ -106,16 +106,14 @@ class GulerceAbrahamson2011(model.Model):
 
         Returns
         -------
-        ratio : np.ndarray
-            interpolated ratio
+        ln_std : np.ndarray
+            interpolated natural log standard deviation of the ratio
 
         """
-        return np.exp(
-            np.interp(
-                np.log(periods),
-                np.log(self.PERIODS[self.INDICES_PSA]),
-                self._ln_std[self.INDICES_PSA],
-            )
+        return np.interp(
+            np.log(periods),
+            np.log(self.PERIODS[self.INDICES_PSA]),
+            self._ln_std[self.INDICES_PSA],
         )
 
     def _calc_ln_ratio(self):

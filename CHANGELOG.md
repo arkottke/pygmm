@@ -17,6 +17,12 @@
   `water_table_depth`) instead of a DataFrame.
 - Added: `simplify_velocity_profile(vp, tol)` merges adjacent layers with
   similar velocity, preserving travel time.
+- Fixed: `calc_disp_ra11` with `mag` underestimated the displacement for sliding
+  masses with a period longer than about 1.5 s. The adjustment for flexible
+  sliding masses is constant (2.78) there, but the quadratic for shorter periods,
+  which decreases, was used. The displacement was 24% too small at 2 s.
+- Fixed: `GulerceAbrahamson2011.interp_ln_std` returned the exponential of the
+  standard deviation.
 
 ## 0.9.1 (2026-11-05)
 
